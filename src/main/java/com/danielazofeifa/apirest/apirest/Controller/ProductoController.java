@@ -3,7 +3,6 @@ package com.danielazofeifa.apirest.apirest.Controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -29,32 +28,28 @@ public class ProductoController {
         return productoRepository.findAll();
     }
 
-    @PostMapping
-    @SuppressWarnings("null")
-    public Producto crearProducto(@RequestBody @NonNull Producto producto) {
+     @PostMapping //método http post; CRUD: C
+    public Producto crearProducto(@RequestBody Producto producto){
         return productoRepository.save(producto);
     }
-
-    @PutMapping("/{id}") // http put, CRUD: U
-    @SuppressWarnings("null")
-    public Producto actualizarProducto(@PathVariable @NonNull Long id, @RequestBody @NonNull Producto detallesProducto) {
+   
+    @PutMapping("/{id}") //método http put; CRUD: U
+    public Producto actualizarProducto(@PathVariable Long id, @RequestBody Producto detallesProducto){
         Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("No se encontro el producto con el Id " + id));
-
+        .orElseThrow(() -> new RuntimeException("No se encontró el producto con el ID " + id));
+ 
         producto.setNombre(detallesProducto.getNombre());
         producto.setPrecio(detallesProducto.getPrecio());
-
+ 
         return productoRepository.save(producto);
     }
-
-    @DeleteMapping("/{id}") // Metodo http Delete, CRUD: D
-    @SuppressWarnings({"null", "unchecked"})
-    public String borrarProducto(@PathVariable @NonNull Long id) {
+ 
+    @DeleteMapping("/{id}") //método http delete; CRUD: D
+    public String borrarProducto(@PathVariable Long id){
         Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("No se encontró el producto con el Id " + id));
-
+        .orElseThrow(() -> new RuntimeException("No se encontró el producto con el ID " + id));
+ 
         productoRepository.delete(producto);
-        return "El producto con el Id " + id + " fue eliminado";
+        return "El producto con el ID: " + id + " fue eliminado correctamente";
     }
-
 }
